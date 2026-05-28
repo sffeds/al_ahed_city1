@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدينة العهد | Al-Ahed</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050505',
+                        darkSec: '#0A0A0A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050505;
+            color: white;
+            scroll-behavior: smooth;
+        }
+        
+        ::selection {
+            background-color: #90A4AE;
+            color: black;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #455a64; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #90a4ae; 
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transition: all 1000ms ease-out;
+        }
+        .reveal-up { transform: translateY(3rem); }
+        .reveal-down { transform: translateY(-3rem); }
+        .reveal-scale { transform: scale(0.95); }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Graph Animation Keyframes */
+        .bar-anim:hover { opacity: 1; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6 border-b border-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <img src="d2170580-a86d-448b-922e-532634603391.png" alt="شعار العهد" class="h-14 w-auto object-contain drop-shadow-[0_0_15px_rgba(207,216,220,0.5)] transition-transform hover:scale-105 cursor-pointer">
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-[#B0B0B0] hover:text-white transition-colors text-sm font-medium hover:drop-shadow-[0_0_8px_rgba(207,216,220,0.5)]">الرئيسية</a>
+                <a href="#about" class="text-[#B0B0B0] hover:text-white transition-colors text-sm font-medium hover:drop-shadow-[0_0_8px_rgba(207,216,220,0.5)]">عن المدينة</a>
+                <a href="#rules" class="text-[#B0B0B0] hover:text-white transition-colors text-sm font-medium hover:drop-shadow-[0_0_8px_rgba(207,216,220,0.5)]">القوانين</a>
+                <a href="#stats" class="text-[#B0B0B0] hover:text-white transition-colors text-sm font-medium hover:drop-shadow-[0_0_8px_rgba(207,216,220,0.5)]">الإحصائيات</a>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="https://discord.gg/a14" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm font-bold hover:bg-gradient-to-r hover:from-[#cfd8dc] hover:via-[#90a4ae] hover:to-[#455a64] hover:text-[#050505] hover:border-transparent transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.02)] hover:shadow-[0_0_20px_rgba(207,216,220,0.4)]">
+                    العب الآن
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menuBtn" class="md:hidden text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden absolute top-full left-0 w-full bg-[#0A0A0A]/95 backdrop-blur-xl border-b border-white/10 p-6 flex-col gap-4 shadow-xl">
+            <a href="#home" class="mobile-link text-[#B0B0B0] hover:text-white text-lg font-medium border-b border-white/5 pb-2 block mb-4">الرئيسية</a>
+            <a href="#about" class="mobile-link text-[#B0B0B0] hover:text-white text-lg font-medium border-b border-white/5 pb-2 block mb-4">عن المدينة</a>
+            <a href="#rules" class="mobile-link text-[#B0B0B0] hover:text-white text-lg font-medium border-b border-white/5 pb-2 block mb-4">القوانين</a>
+            <a href="#stats" class="mobile-link text-[#B0B0B0] hover:text-white text-lg font-medium border-b border-white/5 pb-2 block mb-4">الإحصائيات</a>
+            <a href="https://discord.gg/a14" target="_blank" class="mt-4 px-6 py-3 text-center rounded-lg bg-gradient-to-r from-[#cfd8dc] via-[#90a4ae] to-[#455a64] text-[#050505] font-bold block">
+                انضم للديسكورد
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-[#050505] -z-20"></div>
+        
+        <!-- Grid Pattern -->
+        <div class="absolute inset-0 -z-10 opacity-[0.03]" style="background-image: linear-gradient(rgba(255, 255, 255, 1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+
+        <!-- Glowing Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-[40vw] h-[40vw] bg-[#455a64] rounded-full mix-blend-screen filter blur-[120px] opacity-20 -z-10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] bg-[#90a4ae] rounded-full mix-blend-screen filter blur-[100px] opacity-10 -z-10"></div>
+
+        <div class="container mx-auto px-6 relative z-10 flex flex-col items-center text-center mt-10">
+            <div class="reveal reveal-scale mb-8 relative" style="transition-delay: 100ms;">
+                <div class="absolute inset-0 bg-gradient-to-tr from-[#455a64] to-[#cfd8dc] rounded-full blur-2xl opacity-20 animate-pulse scale-125"></div>
+                <img src="d2170580-a86d-448b-922e-532634603391.png" alt="شعار العهد الكبير" class="h-64 md:h-72 w-auto object-contain relative z-10 drop-shadow-[0_0_40px_rgba(207,216,220,0.3)] hover:scale-105 transition-transform duration-700">
+            </div>
+            
+            <div class="reveal reveal-up" style="transition-delay: 200ms;">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#CFD8DC] text-sm mb-6 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    السيرفر يعمل الآن - الإصدار 2.0
+                </div>
+            </div>
+
+            <div class="reveal reveal-up" style="transition-delay: 300ms;">
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                    مرحباً بك في <br />
+                    <span class="bg-clip-text text-transparent bg-gradient-to-l from-[#cfd8dc] via-[#90a4ae] to-[#455a64] drop-shadow-[0_0_30px_rgba(207,216,220,0.2)]">
+                        مدينة العهد
+                    </span>
+                </h1>
+            </div>
+
+            <div class="reveal reveal-up" style="transition-delay: 400ms;">
+                <p class="text-lg md:text-xl text-[#B0B0B0] max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                    ارتقِ بتجربة اللعب الجماعي إلى مستوى جديد. أنظمة متطورة، اقتصاد واقعي، وحماية سيبرانية لضمان بيئة لعب آمنة وممتعة في عالم FiveM.
+                </p>
+            </div>
+
+            <div class="reveal reveal-up flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center" style="transition-delay: 500ms;">
+                <a href="https://discord.gg/a14" target="_blank" rel="noopener noreferrer" class="group relative flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-[#cfd8dc] via-[#90a4ae] to-[#455a64] text-[#050505] font-bold text-lg overflow-hidden transition-all shadow-[0_0_20px_rgba(144,164,174,0.3)] hover:shadow-[0_0_30px_rgba(207,216,220,0.5)] hover:scale-105">
+                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
+                    <i data-lucide="message-square" class="w-5 h-5 relative z-10"></i>
+                    <span class="relative z-10">الديسكورد الرسمي</span>
+                </a>
+                <a href="#rules" class="flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-white/5 border border-white/10 text-white font-bold text-lg hover:bg-white/10 transition-all backdrop-blur-md">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span>قراءة القوانين</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce">
+            <span class="text-xs text-[#90A4AE] uppercase tracking-widest">تمرير</span>
+            <div class="w-[1px] h-10 bg-gradient-to-b from-[#90A4AE] to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- About / Bento Grid -->
+    <section id="about" class="py-24 bg-[#0A0A0A] relative">
+        <div class="container mx-auto px-6">
+            <div class="reveal reveal-up text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">هوية <span class="text-[#90A4AE]">المدينة</span></h2>
+                <p class="text-[#6B7280] max-w-xl mx-auto">صُممت مدينة العهد لتقديم تجربة لعب واقعية تعتمد على أحدث التقنيات البرمجية لتوفير بيئة مستقرة وآمنة.</p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                
+                <!-- Card 1 -->
+                <div class="reveal reveal-up md:col-span-2 relative group rounded-3xl bg-[#050505] border border-white/5 p-8 overflow-hidden hover:border-[#90A4AE]/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(144,164,174,0.15)]" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 p-32 bg-gradient-to-bl from-[#455a64]/20 to-transparent rounded-bl-full opacity-50 group-hover:scale-110 transition-transform duration-700"></div>
+                    <i data-lucide="cpu" class="w-12 h-12 text-[#CFD8DC] mb-6 relative z-10"></i>
+                    <h3 class="text-2xl font-bold text-white mb-3 relative z-10">بنية تحتية متطورة</h3>
+                    <p class="text-[#B0B0B0] relative z-10 max-w-md leading-relaxed">
+                        نستخدم أحدث الخوادم المخصصة (Dedicated Servers) مع أنظمة حماية متقدمة ضد هجمات DDoS لضمان استقرار البنج (Ping) وتجربة لعب خالية من التقطيع على مدار الساعة.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal reveal-up relative group rounded-3xl bg-gradient-to-br from-[#121212] to-[#050505] border border-white/5 p-8 hover:border-white/20 transition-all duration-500" style="transition-delay: 200ms;">
+                    <i data-lucide="shield" class="w-10 h-10 text-[#90A4AE] mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">نظام حماية صارم</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed">
+                        فريق إداري متواجد 24/7 وأنظمة Anti-Cheat حديثة لضمان العدالة ومنع أي تدخلات خارجية تفسد تجربة اللعب.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="reveal reveal-up relative group rounded-3xl bg-gradient-to-br from-[#121212] to-[#050505] border border-white/5 p-8 hover:border-white/20 transition-all duration-500" style="transition-delay: 300ms;">
+                    <i data-lucide="globe" class="w-10 h-10 text-[#90A4AE] mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">اقتصاد واقعي</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed">
+                        نظام اقتصادي مدروس بعناية يحاكي الواقع، يتيح لك بناء ثروتك من الصفر عبر وظائف متعددة ومشاريع تجارية.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="reveal reveal-up md:col-span-2 relative group rounded-3xl bg-[#050505] border border-white/5 p-8 overflow-hidden hover:border-[#90A4AE]/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(144,164,174,0.15)] flex flex-col justify-center" style="transition-delay: 400ms;">
+                    <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#455a64]/10 to-transparent"></div>
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 shrink-0">
+                            <i data-lucide="gamepad-2" class="w-8 h-8 text-[#CFD8DC]"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">برمجيات حصرية (Scripts)</h3>
+                            <p class="text-[#B0B0B0] leading-relaxed">
+                                تم تطوير معظم أنظمة المدينة برمجياً بشكل خاص لمدينة العهد لتوفير ميزات غير مسبوقة وواجهات مستخدم (UI) فخمة وسهلة الاستخدام داخل اللعبة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="py-24 bg-[#050505] relative border-t border-white/5">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#455a64] to-transparent opacity-50"></div>
+        
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="reveal reveal-up flex flex-col items-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 mb-4">
+                    <i data-lucide="book-open" class="w-4 h-4 text-[#90A4AE]"></i>
+                    <span class="text-sm font-semibold text-white tracking-widest uppercase">الدستور</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold text-white">قوانين <span class="bg-clip-text text-transparent bg-gradient-to-l from-[#cfd8dc] to-[#455a64]">المدينة</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rule 1 -->
+                <div class="reveal reveal-up group p-6 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden" style="transition-delay: 0ms;">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#90a4ae]/0 to-[#455a64]/0 group-hover:from-[#90a4ae]/5 group-hover:to-transparent transition-colors duration-500"></div>
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="p-3 rounded-xl bg-white/5 text-[#90A4AE] group-hover:text-white group-hover:bg-white/10 transition-colors">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <span class="text-4xl font-black text-white/5 group-hover:text-white/10 transition-colors">01</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 relative z-10">احترام الجميع</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed relative z-10 group-hover:text-[#B0B0B0] transition-colors">الاحترام المتبادل بين اللاعبين والإدارة هو الأساس. يمنع السب، الشتم، أو التنمر بأي شكل من الأشكال.</p>
+                </div>
+
+                <!-- Rule 2 -->
+                <div class="reveal reveal-up group p-6 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#90a4ae]/0 to-[#455a64]/0 group-hover:from-[#90a4ae]/5 group-hover:to-transparent transition-colors duration-500"></div>
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="p-3 rounded-xl bg-white/5 text-[#90A4AE] group-hover:text-white group-hover:bg-white/10 transition-colors">
+                            <i data-lucide="crosshair"></i>
+                        </div>
+                        <span class="text-4xl font-black text-white/5 group-hover:text-white/10 transition-colors">02</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 relative z-10">القتل العشوائي (RDM / VDM)</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed relative z-10 group-hover:text-[#B0B0B0] transition-colors">يمنع منعاً باتاً قتل أي لاعب أو دهسه بدون سيناريو مسبق وسبب مقنع للرول بلاي.</p>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="reveal reveal-up group p-6 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#90a4ae]/0 to-[#455a64]/0 group-hover:from-[#90a4ae]/5 group-hover:to-transparent transition-colors duration-500"></div>
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="p-3 rounded-xl bg-white/5 text-[#90A4AE] group-hover:text-white group-hover:bg-white/10 transition-colors">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <span class="text-4xl font-black text-white/5 group-hover:text-white/10 transition-colors">03</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 relative z-10">تقمص الشخصية (RP)</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed relative z-10 group-hover:text-[#B0B0B0] transition-colors">يجب البقاء في الشخصية (In-Character) طوال الوقت. يمنع التحدث بأمور خارج اللعبة (OOC) أثناء السيناريوهات.</p>
+                </div>
+
+                <!-- Rule 4 -->
+                <div class="reveal reveal-up group p-6 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden" style="transition-delay: 300ms;">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#90a4ae]/0 to-[#455a64]/0 group-hover:from-[#90a4ae]/5 group-hover:to-transparent transition-colors duration-500"></div>
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="p-3 rounded-xl bg-white/5 text-[#90A4AE] group-hover:text-white group-hover:bg-white/10 transition-colors">
+                            <i data-lucide="badge-alert"></i>
+                        </div>
+                        <span class="text-4xl font-black text-white/5 group-hover:text-white/10 transition-colors">04</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 relative z-10">تقييم الحياة (Fear RP)</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed relative z-10 group-hover:text-[#B0B0B0] transition-colors">يجب عليك الخوف على حياة شخصيتك كما في الواقع. إذا كان هناك سلاح موجه إليك، يجب أن تستسلم.</p>
+                </div>
+
+                <!-- Rule 5 -->
+                <div class="reveal reveal-up group p-6 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden" style="transition-delay: 400ms;">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#90a4ae]/0 to-[#455a64]/0 group-hover:from-[#90a4ae]/5 group-hover:to-transparent transition-colors duration-500"></div>
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="p-3 rounded-xl bg-white/5 text-[#90A4AE] group-hover:text-white group-hover:bg-white/10 transition-colors">
+                            <i data-lucide="cpu"></i>
+                        </div>
+                        <span class="text-4xl font-black text-white/5 group-hover:text-white/10 transition-colors">05</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 relative z-10">استغلال الثغرات (Bugs)</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed relative z-10 group-hover:text-[#B0B0B0] transition-colors">استغلال أي ثغرة برمجية في اللعبة للحصول على ميزة غير عادلة يعرضك للحظر النهائي.</p>
+                </div>
+
+                <!-- Rule 6 -->
+                <div class="reveal reveal-up group p-6 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden" style="transition-delay: 500ms;">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#90a4ae]/0 to-[#455a64]/0 group-hover:from-[#90a4ae]/5 group-hover:to-transparent transition-colors duration-500"></div>
+                    <div class="flex justify-between items-start mb-6 relative z-10">
+                        <div class="p-3 rounded-xl bg-white/5 text-[#90A4AE] group-hover:text-white group-hover:bg-white/10 transition-colors">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <span class="text-4xl font-black text-white/5 group-hover:text-white/10 transition-colors">06</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 relative z-10">المناطق الآمنة (Safezones)</h3>
+                    <p class="text-[#6B7280] text-sm leading-relaxed relative z-10 group-hover:text-[#B0B0B0] transition-colors">يمنع القيام بأي أعمال إجرامية أو سرقات داخل المناطق الآمنة المحددة في الخريطة مثل المستشفى.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section id="stats" class="py-24 bg-[#0A0A0A] relative">
+        <div class="container mx-auto px-6 max-w-6xl">
+            
+            <div class="reveal reveal-up mb-12 flex justify-between items-end border-b border-white/10 pb-6">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2">لوحة الإحصائيات</h2>
+                    <p class="text-[#6B7280]">بيانات حية من خوادم مدينة العهد</p>
+                </div>
+                <div class="hidden sm:flex items-center gap-2">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <span class="text-sm text-[#B0B0B0]">Live System</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="reveal reveal-up bg-[#050505] border border-white/5 p-6 rounded-2xl flex flex-col relative overflow-hidden group hover:border-white/10 transition-colors" style="transition-delay: 0ms;">
+                    <i data-lucide="users" class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity w-24 h-24"></i>
+                    <div class="mb-4"><div class="p-2 rounded-lg bg-white/5 inline-block text-green-400 bg-opacity-10"><i data-lucide="users" class="w-5 h-5"></i></div></div>
+                    <h4 class="text-[#6B7280] text-sm font-medium mb-1">اللاعبين المتصلين</h4>
+                    <span class="text-3xl font-black text-white">124</span>
+                </div>
+
+                <div class="reveal reveal-up bg-[#050505] border border-white/5 p-6 rounded-2xl flex flex-col relative overflow-hidden group hover:border-white/10 transition-colors" style="transition-delay: 100ms;">
+                    <i data-lucide="globe" class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity w-24 h-24"></i>
+                    <div class="mb-4"><div class="p-2 rounded-lg bg-white/5 inline-block text-blue-400 bg-opacity-10"><i data-lucide="globe" class="w-5 h-5"></i></div></div>
+                    <h4 class="text-[#6B7280] text-sm font-medium mb-1">المواطنين المسجلين</h4>
+                    <span class="text-3xl font-black text-white">4,521</span>
+                </div>
+
+                <div class="reveal reveal-up bg-[#050505] border border-white/5 p-6 rounded-2xl flex flex-col relative overflow-hidden group hover:border-white/10 transition-colors" style="transition-delay: 200ms;">
+                    <i data-lucide="shield" class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity w-24 h-24"></i>
+                    <div class="mb-4"><div class="p-2 rounded-lg bg-white/5 inline-block text-blue-600 bg-opacity-10"><i data-lucide="shield" class="w-5 h-5"></i></div></div>
+                    <h4 class="text-[#6B7280] text-sm font-medium mb-1">أفراد الشرطة</h4>
+                    <span class="text-3xl font-black text-white">28</span>
+                </div>
+
+                <div class="reveal reveal-up bg-[#050505] border border-white/5 p-6 rounded-2xl flex flex-col relative overflow-hidden group hover:border-white/10 transition-colors" style="transition-delay: 300ms;">
+                    <i data-lucide="activity" class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity w-24 h-24"></i>
+                    <div class="mb-4"><div class="p-2 rounded-lg bg-white/5 inline-block text-red-400 bg-opacity-10"><i data-lucide="activity" class="w-5 h-5"></i></div></div>
+                    <h4 class="text-[#6B7280] text-sm font-medium mb-1">الطاقم الطبي</h4>
+                    <span class="text-3xl font-black text-white">15</span>
+                </div>
+            </div>
+
+            <!-- Decorative Graphic -->
+            <div id="graph-container" class="reveal reveal-up mt-8 h-32 bg-[#050505] rounded-2xl border border-white/5 flex items-end overflow-hidden p-4 gap-1" style="transition-delay: 400ms;">
+                <!-- Graph bars injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Discord Section -->
+    <section id="discord" class="py-24 bg-[#050505] relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-gradient-to-r from-[#455a64]/20 to-[#90a4ae]/20 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 max-w-4xl">
+            <div class="reveal reveal-scale p-10 md:p-16 rounded-[2rem] bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/10 backdrop-blur-xl text-center shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                <div class="w-20 h-20 mx-auto bg-[#5865F2]/10 rounded-2xl flex items-center justify-center mb-8 border border-[#5865F2]/20">
+                    <i data-lucide="message-square" class="w-10 h-10 text-[#5865F2]"></i>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6">هل أنت مستعد لدخول <br/> عالم العهد؟</h2>
+                <p class="text-lg text-[#B0B0B0] mb-10 max-w-2xl mx-auto">
+                    انضم إلى مجتمعنا على الديسكورد الآن، تعرف على اللاعبين، اقرأ القوانين، وابدأ رحلتك في أفضل خوادم الحياة الواقعية.
+                </p>
+                <a href="https://discord.gg/a14" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-10 py-5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-lg transition-all duration-300 shadow-[0_0_20px_rgba(88,101,242,0.3)] hover:shadow-[0_0_30px_rgba(88,101,242,0.5)] hover:-translate-y-1">
+                    <i data-lucide="message-square" class="w-6 h-6"></i>
+                    <span>الانضمام إلى Discord</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#020202] border-t border-white/5 pt-16 pb-8 text-center md:text-right">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-6">
+                        <img src="d2170580-a86d-448b-922e-532634603391.png" alt="شعار العهد" class="h-16 w-auto object-contain drop-shadow-[0_0_15px_rgba(207,216,220,0.2)]">
+                    </div>
+                    <p class="text-[#6B7280] text-sm leading-relaxed max-w-sm mx-auto md:mx-0">
+                        مدينة العهد هي مجتمع لعب حياة واقعية (Roleplay) مبني على منصة FiveM، يهدف لتقديم بيئة لعب احترافية، ممتعة، وعادلة للجميع.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">روابط سريعة</h4>
+                    <ul class="flex flex-col gap-3 text-[#B0B0B0] text-sm">
+                        <li><a href="#home" class="hover:text-white transition-colors">الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">عن المدينة</a></li>
+                        <li><a href="#rules" class="hover:text-white transition-colors">القوانين والدستور</a></li>
+                        <li><a href="#stats" class="hover:text-white transition-colors">لوحة الإحصائيات</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">الدعم والتواصل</h4>
+                    <ul class="flex flex-col gap-3 text-[#B0B0B0] text-sm">
+                        <li><a href="https://discord.gg/a14" target="_blank" rel="noopener noreferrer" class="hover:text-[#5865F2] transition-colors flex items-center justify-center md:justify-start gap-2"><i data-lucide="message-square" class="w-4 h-4"></i> ديسكورد</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">تذاكر الدعم الفني</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">دليل اللاعب الجديد</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[#6B7280] text-sm text-center">
+                    جميع الحقوق محفوظة لـ مدينة العهد &copy; <span id="year"></span>
+                </p>
+                <div class="text-sm font-medium text-[#B0B0B0] bg-white/5 px-4 py-2 rounded-full border border-white/5 backdrop-blur-sm">
+                    Developed by <span class="text-white font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#cfd8dc] to-[#455a64]">حامد العسيري</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script to handle interactions and animations -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-[#050505]/80', 'backdrop-blur-lg', 'border-white/5', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6', 'border-transparent');
+            } else {
+                navbar.classList.remove('bg-[#050505]/80', 'backdrop-blur-lg', 'border-white/5', 'py-4');
+                navbar.classList.add('bg-transparent', 'py-6', 'border-transparent');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            
+            // Toggle icon menu/x
+            if(mobileMenu.classList.contains('hidden')) {
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+            } else {
+                menuBtn.innerHTML = '<i data-lucide="x"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Close menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Scroll Reveal Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Generate Decorative Graph Bars
+        const graphContainer = document.getElementById('graph-container');
+        for (let i = 0; i < 40; i++) {
+            const height = Math.floor(Math.random() * 80) + 20;
+            const delay = i * 0.05;
+            const bar = document.createElement('div');
+            bar.className = 'flex-1 bg-gradient-to-t from-[#455a64] to-[#90a4ae] opacity-50 rounded-t-sm transition-all duration-1000 ease-in-out bar-anim hover:opacity-100 cursor-pointer';
+            bar.style.height = `${height}%`;
+            bar.style.animationDelay = `${delay}s`;
+            graphContainer.appendChild(bar);
+        }
+    </script>
+</body>
+</html>
